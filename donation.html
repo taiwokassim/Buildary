@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Buildary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+
+    
+   
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   DESIGN TOKENS (SYSTEM)
+========================= */
+:root{
+  /* Base */
+  --bg:#070708;
+  --surface:#0e0f12;
+  --surface-soft:#12131a;
+  --glass:rgba(255,255,255,0.05);
+
+  /* Brand */
+  --accent-warm:#ff4d4d;
+  --accent-soft:#ff7a7a;
+  --accent-future:#7c7cff;
+  --accent-aqua:#3fffd9;
+
+  /* Text */
+  --text-primary:#0f172a;     /* Slate-900 (headings) */
+  --text-secondary:#334155;   /* Slate-700 (body) */
+  --text-muted:#64748b;       /* Slate-500 (labels) */
+
+
+  /* Cozy depth */
+  --shadow-soft:0 10px 40px rgba(0,0,0,0.5);
+  --shadow-deep:0 30px 90px rgba(0,0,0,0.7);
+
+  /* Glow */
+  --glow-warm:0 0 40px rgba(255,77,77,.25);
+  --glow-future:0 0 60px rgba(124,124,255,.25);
+  --glow-aqua:0 0 60px rgba(63,255,217,.25);
+
+  /* Radius */
+  --radius-lg:24px;
+  --radius-xl:32px;
+
+  /* Motion */
+  --ease-smooth:cubic-bezier(.19,1,.22,1);
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',system-ui,sans-serif;
+}
+
+body{
+  background:
+    radial-gradient(circle at top, #f7f9ff 0%, #eef2ff 35%, #ffffff 70%);
+  color:#0b0d17;
+  overflow-x:hidden;
+}
+
+
+/* =========================
+   NAVBAR SYSTEM
+========================= */
+.nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px 70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:black;
+  backdrop-filter:blur(20px);
+  z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  box-shadow:0 10px 40px rgba(0,0,0,.6);
+}
+
+.nav .logo{
+  font-size:1.6rem;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.nav a{
+  color:var(--text-secondary);
+  text-decoration:none;
+  margin-left:28px;
+  font-weight:600;
+  transition:.3s ease;
+}
+
+.nav a:hover{
+  color:var(--text-primary);
+}
+
+/* =========================
+   VIDEO HERO
+========================= */
+.hero-video{
+  position:relative;
+  width:100%;
+  height:75vh;
+  overflow:hidden;
+  box-shadow:var(--shadow-deep);
+}
+
+.hero-video video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:contrast(1.05) saturate(1.15);
+}
+
+.hero-video::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  
+}
+
+/* =========================
+   BANNER SYSTEM
+========================= */
+.banner{
+  width:100%;
+  padding:22px 0;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  flex-wrap:wrap;
+  background:linear-gradient(90deg,#ff4d4d,#ff7a7a,#7c7cff);
+  color:#fff;
+  font-weight:600;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero h1{
+  font-size:4.2rem;
+  font-weight:900;
+  background:linear-gradient(90deg,#ff7a7a,#7c7cff,#3fffd9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  margin-top:14px;
+  font-size:1.2rem;
+  color:var(--text-secondary);
+}
+
+/* CTA */
+.hero-cta{
+  margin-top:32px;
+  display:inline-block;
+  padding:18px 54px;
+  border-radius:60px;
+  background:linear-gradient(135deg,#ff7a7a,#7c7cff);
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+  letter-spacing:.5px;
+  box-shadow:
+    var(--glow-warm),
+    var(--glow-future);
+  transition:.5s var(--ease-smooth);
+}
+
+.hero-cta:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 25px 80px rgba(255,77,77,.35),
+    0 25px 80px rgba(124,124,255,.35);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section{
+  padding:140px 8%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  font-weight:900;
+  margin-bottom:60px;
+  background:linear-gradient(90deg,#ff7a7a,#7c7cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   GRID SYSTEM
+========================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:36px;
+}
+
+/* =========================
+   CARD SYSTEM
+========================= */
+.card{
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+  border-radius:var(--radius-lg);
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:var(--shadow-soft);
+  transition:.6s var(--ease-smooth);
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:
+    0 40px 120px rgba(0,0,0,.7),
+    var(--glow-future);
+}
+
+/* =========================
+   COURSE SYSTEM
+========================= */
+.course-card{overflow:hidden}
+
+.course-img{
+  height:200px;
+  overflow:hidden;
+}
+
+.course-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:1s var(--ease-smooth);
+}
+
+.course-card:hover .course-img img{
+  transform:scale(1.15);
+}
+
+.course-body{
+  padding:26px;
+}
+
+.course-body h3{
+  font-size:1.3rem;
+  margin-bottom:8px;
+}
+
+.course-body p{
+  color:var(--text-secondary);
+}
+
+.course-body button{
+  margin-top:16px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff7a7a,#7c7cff);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  transition:.4s var(--ease-smooth);
+}
+
+.course-body button:hover{
+  transform:translateY(-3px);
+}
+
+/* =========================
+   CONTACT SYSTEM
+========================= */
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin-bottom:14px;
+  border-radius:14px;
+  border:none;
+  background:rgba(255,255,255,0.06);
+  color:#fff;
+  outline:none;
+}
+
+.contact-btn{
+  padding:16px 46px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#ff7a7a,#7c7cff);
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+  transition:.5s var(--ease-smooth);
+}
+
+.contact-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* =========================
+   INFO CARD
+========================= */
+.info-card{
+  text-align:center;
+  padding:50px;
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+  border-radius:var(--radius-xl);
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:
+    var(--glow-warm),
+    var(--glow-future);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer{
+  text-align:center;
+  padding:40px;
+  color:var(--text-muted);
+  border-top:1px solid rgba(255,255,255,.05);
+}
+
+/* =========================
+   ANIMATION SYSTEM
+========================= */
+
+/* ===== STATS ===== */
+.stat-card{
+  padding:50px 30px;
+  text-align:center;
+}
+.stat-card img{
+  width:64px;
+  margin-bottom:16px;
+}
+
+/* ===== PATHS ===== */
+.path-card{
+  overflow:hidden;
+}
+.path-img{
+  height:200px;
+}
+.path-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.path-body{
+  padding:30px;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonial-card{
+  padding:40px;
+  text-align:center;
+}
+.testimonial-card img{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  margin-bottom:16px;
+}
+.testimonial-card span{
+  color:var(--text-muted);
+  font-size:.9rem;
+}
+
+/* ===== FAQ ===== */
+.faq-container{
+  max-width:900px;
+  margin:auto;
+}
+.faq-question{
+  display:flex;
+  justify-content:space-between;
+  font-weight:700;
+}
+.faq-item{
+  padding:26px 30px;
+  margin-bottom:16px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.04);
+  cursor:pointer;
+}
+.faq-item p{
+  display:none;
+  margin-top:12px;
+  color:var(--text-secondary);
+}
+.faq-item.active p{
+  display:block;
+}
+
+/* =========================
+   ECOSYSTEM SUPPORT BANNER
+========================= */
+.ecosystem-banner{
+  background:
+    linear-gradient(
+      120deg,
+      rgba(124,124,255,.9),
+      rgba(255,122,122,.9),
+      rgba(63,255,217,.9)
+    );
+  backdrop-filter:blur(14px);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.45);
+}
+
+.ecosystem-item{
+  font-size:1.05rem;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#ffffff;
+  opacity:.9;
+  position:relative;
+}
+
+/* Subtle futuristic divider */
+.ecosystem-item::after{
+  content:"";
+  position:absolute;
+  right:-30px;
+  top:50%;
+  width:1px;
+  height:24px;
+  background:rgba(255,255,255,.35);
+  transform:translateY(-50%);
+}
+
+.ecosystem-item:last-child::after{
+  display:none;
+}
+
+/* Soft glow on hover */
+.ecosystem-item:hover{
+  opacity:1;
+  text-shadow:
+    0 0 20px rgba(255,255,255,.4),
+    0 0 40px rgba(124,124,255,.4);
+}
+
+
+/* =========================
+   ECOSYSTEM SUPPORT
+========================= */
+.ecosystem-section{
+  position:relative;
+}
+
+.ecosystem-subtitle{
+  max-width:720px;
+  margin:0 auto 70px;
+  text-align:center;
+  color:var(--text-secondary);
+  font-size:1.1rem;
+  line-height:1.6;
+}
+
+/* Grid */
+.ecosystem-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+}
+
+/* Card */
+.ecosystem-card{
+  position:relative;
+  padding:46px 30px;
+  text-align:center;
+  border-radius:var(--radius-xl);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.06),
+      rgba(255,255,255,0.02)
+    );
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.55);
+  transition:all .6s var(--ease-smooth);
+  overflow:hidden;
+}
+
+/* Glow layer */
+.ecosystem-glow{
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(124,124,255,.18),
+      transparent 60%
+    );
+  opacity:0;
+  transition:.6s var(--ease-smooth);
+}
+
+/* Typography */
+.ecosystem-card h3{
+  font-size:1.4rem;
+  font-weight:900;
+  letter-spacing:.5px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#ff7a7a,#7c7cff,#3fffd9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.ecosystem-card span{
+  font-size:.95rem;
+  color:var(--text-muted);
+  letter-spacing:.6px;
+}
+
+/* Hover state */
+.ecosystem-card:hover{
+  transform:translateY(-12px) scale(1.02);
+  box-shadow:
+    0 50px 140px rgba(0,0,0,.75),
+    var(--glow-future);
+}
+
+.ecosystem-card:hover .ecosystem-glow{
+  opacity:1;
+}
+
+
+/* =========================
+   GLOBAL SEARCH
+========================= */
+.search-section{
+  position:relative;
+}
+
+.search-container{
+  max-width:860px;
+  margin:auto;
+  text-align:center;
+}
+
+.search-title{
+  font-size:2.6rem;
+  font-weight:900;
+  margin-bottom:14px;
+  background:linear-gradient(90deg,#ff7a7a,#7c7cff,#3fffd9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.search-subtitle{
+  color:var(--text-secondary);
+  font-size:1.1rem;
+  margin-bottom:40px;
+}
+
+/* Search box */
+.search-box{
+  display:flex;
+  align-items:center;
+  padding:10px;
+  border-radius:80px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.03)
+    );
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.6);
+}
+
+.search-box input{
+  flex:1;
+  padding:18px 24px;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:#fff;
+  font-size:1.05rem;
+}
+
+.search-box input::placeholder{
+  color:var(--text-muted);
+}
+
+.search-btn{
+  padding:16px 40px;
+  border-radius:60px;
+  border:none;
+  background:linear-gradient(135deg,#ff7a7a,#7c7cff);
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+  transition:.5s var(--ease-smooth);
+}
+
+.search-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:
+    0 20px 60px rgba(124,124,255,.45),
+    0 20px 60px rgba(255,122,122,.45);
+}
+
+/* Suggestions */
+.search-suggestions{
+  margin-top:28px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:.95rem;
+  color:var(--text-muted);
+}
+
+.search-suggestions button{
+  padding:8px 18px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.05);
+  color:#fff;
+  cursor:pointer;
+  transition:.4s var(--ease-smooth);
+}
+
+.search-suggestions button:hover{
+  background:linear-gradient(135deg,#ff7a7a,#7c7cff);
+  border-color:transparent;
+}
+
+/* =========================
+   PROGRESS & MOMENTUM
+========================= */
+.progress-section{
+  position:relative;
+}
+
+.progress-subtitle{
+  max-width:720px;
+  margin:0 auto 60px;
+  text-align:center;
+  color:var(--text-secondary);
+  font-size:1.1rem;
+}
+
+.progress-wrapper{
+  max-width:900px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:34px;
+}
+
+/* Row */
+.progress-row{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* Label */
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:1rem;
+}
+
+.progress-label span{
+  color:var(--text-secondary);
+  font-weight:600;
+}
+
+.progress-label strong{
+  color:#fff;
+  font-weight:800;
+}
+
+/* Track */
+.progress-track{
+  width:100%;
+  height:14px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  overflow:hidden;
+  box-shadow:inset 0 0 20px rgba(0,0,0,.6);
+}
+
+/* Fill */
+.progress-fill{
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:
+    linear-gradient(
+      90deg,
+      #ff7a7a,
+      #7c7cff,
+      #3fffd9
+    );
+  box-shadow:
+    0 0 30px rgba(124,124,255,.45);
+  transition:width 1.6s var(--ease-smooth);
+}
+
+/* ===== ECOSYSTEM LOGOS ===== */
+.ecosystem-logo{
+  width:92px;
+  height:92px;
+  object-fit:contain;
+  margin:0 auto 22px;
+  filter:
+    grayscale(100%)
+    brightness(1.15);
+  opacity:.85;
+  transition:.6s var(--ease-smooth);
+}
+
+/* Hover polish */
+.ecosystem-card:hover .ecosystem-logo{
+  filter:grayscale(0%) brightness(1.2);
+  opacity:1;
+  transform:scale(1.05);
+}
+
+
+/* =========================
+   HOW IT WORKS
+========================= */
+.how-card{
+  padding:50px 40px;
+  position:relative;
+  text-align:left;
+}
+
+.how-step{
+  font-size:3rem;
+  font-weight:900;
+  opacity:.12;
+  margin-bottom:14px;
+  background:linear-gradient(90deg,#ff7a7a,#7c7cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.how-card h3{
+  font-size:1.5rem;
+  margin-bottom:12px;
+}
+
+.how-card p{
+  color:var(--text-secondary);
+  line-height:1.6;
+}
+
+/* === HOW SKOOL WORKS (SAFE LAYOUT) === */
+.how-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:36px;
+  width:100%;
+}
+
+@media (max-width:900px){
+  .how-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+.how-card{
+  min-height:240px;
+  padding:40px 32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  border-radius:var(--radius-lg);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:var(--shadow-soft);
+  transition:.5s var(--ease-smooth);
+}
+
+.how-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 40px 120px rgba(0,0,0,.6);
+}
+
+.how-card h3{
+  font-size:1.3rem;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.how-card p{
+  color:var(--text-secondary);
+  line-height:1.6;
+}
+
+    .utility-wrapper{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+}
+
+.utility-card{
+  background:rgba(255,255,255,0.85);
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius:20px;
+  padding:36px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.06);
+}
+
+.utility-card h3{
+  font-size:1.2rem;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.utility-card p{
+  font-size:1rem;
+  line-height:1.6;
+  color:var(--text-secondary);
+}
+
+.utility-card.highlight{
+  background:linear-gradient(135deg,#eef2ff,#ffffff);
+  border-color:rgba(124,124,255,0.25);
+}
+
+    .roadmap{
+  max-width:900px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+
+.roadmap-item{
+  padding:28px 32px;
+  border-left:3px solid #7c7cff;
+  background:rgba(255,255,255,0.85);
+  border-radius:14px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.05);
+}
+
+.phase{
+  font-size:.85rem;
+  font-weight:700;
+  color:#7c7cff;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+.roadmap-item h4{
+  margin-top:8px;
+  font-size:1.15rem;
+  font-weight:700;
+}
+
+.roadmap-item p{
+  margin-top:6px;
+  color:var(--text-secondary);
+  line-height:1.6;
+}
+
+.roadmap-note{
+  margin-top:40px;
+  text-align:center;
+  font-size:.95rem;
+  color:var(--text-muted);
+}
+
+    .ecosystem-marquee{
+  width:100%;
+  overflow:hidden;
+  background:#ffffff;
+  border-top:1px solid #e5e7eb;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:marquee-left-right 22s linear infinite;
+}
+
+.marquee-item{
+  padding:22px 48px;
+  font-weight:800;
+  font-size:1rem;
+  letter-spacing:.4px;
+  color:#0f172a;
+  white-space:nowrap;
+}
+
+/* Animation */
+@keyframes marquee-left-right{
+  0%{
+    transform:translateX(-50%);
+  }
+  100%{
+    transform:translateX(0%);
+  }
+}
+
+/* Pause on hover (premium UX) */
+.ecosystem-marquee:hover .marquee-track{
+  animation-play-state:paused;
+}
+
+    
+    
+
+</style>
+
+
+    
+    
+    
+
+</head>
+<body>
+
+    
+    <!-- NAVBAR -->
+<div class="nav">
+  <div class="logo">
+    <span style="color:blue;">B</span>
+    <span style="color:orange;">U</span>
+    <span style="color:red;">I</span>
+    <span style="color:yellow;">L</span>
+    <span style="color:gold;">D</span>
+       <span style="color:skyblue;">A</span>
+    <span style="color:brown;">R</span>
+    <span style="color:white;">Y</span>
+  </div>
+    
+<div>
+<a href="/" style="color:white"  >Home</a>
+<a href="/courses.php"  style="color:white"  >Courses</a>
+<a href="https://t.me/buildaryel" style="color:white"  >Community</a>
+
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+<div>
+
+<h1>Support Buildary</h1>
+
+<p>
+Help us build a platform where learners gain real skills and earn online.
+</p>
+
+<a class="hero-cta" href="#donate">
+Support the Mission
+</a>
+
+</div>
+
+</section>
+
+    
+    
+    
+    <!-- BUILDER STORY -->
+<section class="section">
+    
+    
+
+<div class="section-title">The Builder Behind Buildary</div>
+
+<div class="info-card">
+
+<p>
+Buildary was started by an independent builder who believes access to digital skills should not depend on where someone is born.
+</p>
+
+<p style="margin-top:12px">
+Growing up in an environment with limited opportunities, I experienced firsthand how difficult it can be for talented people to access global digital careers.
+</p>
+
+<p style="margin-top:12px">
+Buildary exists to change that.
+</p>
+
+<p style="margin-top:16px; font-weight:600;">
+Founder's Story
+</p>
+
+</div>
+
+</section>
+    
+    
+    
+    
+    
+<!-- MISSION -->
+<section class="section">
+
+<div class="section-title">Our Mission</div>
+
+<div class="utility-wrapper">
+
+<div class="utility-card highlight">
+
+<h3>Why Buildary Exists</h3>
+
+<p>
+Buildary is a platform that helps people, especially those from underprivileged regions learn digital skills, build real projects, and earn online.
+</p>
+
+</div>
+
+<div class="utility-card">
+
+<h3>Global Opportunity Gap</h3>
+
+<p>
+Many talented learners in Africa, Asia, and other underserved communities lack access to the right tools, mentorship, and opportunities.
+</p>
+
+</div>
+
+<div class="utility-card">
+
+<h3>Our Goal</h3>
+
+<p>
+Buildary aims to close that gap by giving learners the tools to grow, collaborate, and participate in the global digital economy.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+
+<div class="section-title">What Buildary Enables</div>
+
+<div class="grid">
+
+<div class="card how-card">
+<h3>Learn Practical Skills</h3>
+<p>AI, Web Development, Web3 and modern digital tools.</p>
+</div>
+
+<div class="card how-card">
+<h3>Build Real Projects</h3>
+<p>Hands-on learning through real products and community collaboration.</p>
+</div>
+
+<div class="card how-card">
+<h3>Earn Online</h3>
+<p>Connect learners to global freelance and remote opportunities.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- VALIDATION -->
+<section class="section">
+
+<div class="section-title">Early Validation</div>
+
+<div class="info-card">
+
+<p>
+Buildary was kickstarted with a small MVP grant of <strong>$150</strong> from <strong>SuperteamNL</strong>.
+</p>
+
+<p style="margin-top:10px">
+This initial support helped us build the first working version and validated the project.
+</p>
+
+</div>
+
+</section>
+
+<!-- STATUS -->
+<section class="section">
+
+<div class="section-title">Current Status</div>
+
+<div class="info-card">
+
+<p>
+Buildary already has a working MVP and continues to grow.
+</p>
+
+<p style="margin-top:10px">
+Donations help maintain servers, expand courses, and improve the platform.
+</p>
+
+</div>
+
+</section>
+
+<!-- DONATION OPTIONS -->
+<section class="section" id="donate">
+
+<div class="section-title">Donate</div>
+
+<div class="grid">
+
+<!-- SOL -->
+<div class="card course-card">
+
+<div class="course-body">
+
+<h3>Donate with SOL</h3>
+
+<p>Support the platform using Solana.</p>
+
+<input id="sol" value="DCwqftGn7mtRZj6UT1VZikUfpUbLBiecZtwAE1S5STsG" readonly>
+
+<button onclick="copyWallet('sol', this)">Copy Wallet</button>
+
+</div>
+
+</div>
+
+
+<!-- USDC -->
+<div class="card course-card">
+
+<div class="course-body">
+
+<h3>Donate with USDC (SOLANA NETWORK)</h3>
+
+<p>USDC donations are supported.</p>
+
+<input id="USDC" value="A2LiTz49wgZmD1pvpHzWckqzT7dzTJa49RAeJh3c11YB" readonly>
+
+<button onclick="copyWallet('USDC', this)">Copy Wallet</button>
+
+</div>
+
+</div>
+
+
+<!-- USDT -->
+<div class="card course-card">
+
+<div class="course-body">
+
+<h3>Donate with USDT</h3>
+
+<p>Send USDT via (SOLANA NETWORK)</p>
+
+<input id="usdt" value="A2LiTz49wgZmD1pvpHzWckqzT7dzTJa49RAeJh3c11YB" readonly>
+
+<button onclick="copyWallet('usdt', this)">Copy Wallet</button>
+
+</div>
+
+</div>
+
+</section>
+    
+    <!-- HOW TO DONATE -->
+<section class="section">
+
+<div class="section-title">How to Support Buildary</div>
+
+<div class="info-card">
+
+<div style="margin-bottom:18px">
+<h3>1️⃣ Choose your donation method</h3>
+<p>Pick SOL, USDC, or USDT (all on the Solana network).</p>
+</div>
+
+<div style="margin-bottom:18px">
+<h3>2️⃣ Send your donation</h3>
+<p>Use the wallet address provided for your chosen currency.</p>
+</div>
+
+<div style="margin-bottom:18px">
+<h3>3️⃣ Confirm your contribution</h3>
+<p>Take a screenshot of your transaction or payment confirmation.</p>
+</div>
+
+<div style="margin-bottom:18px">
+<h3>4️⃣ Join the Founding Backers group </h3>
+<p>
+Send your screenshot to us and get access to our private group for early updates, exclusive features, and eligibility for future rewards or airdrops.
+</p>
+    <br>
+    Click on Community on the Nav Bar to join our Channel 
+</div>
+
+<p style="margin-top:20px; font-weight:600;">
+Every contribution helps Buildary create courses, improve the platform, and empower learners worldwide 🌍
+</p>
+
+</div>
+
+</section>
+
+<!-- PROGRESS -->
+<section class="section progress-section">
+
+<div class="section-title">Funding Progress</div>
+
+<p class="progress-subtitle" id="fundText">
+$200 raised of $20,000 goal
+</p>
+
+<div class="progress-wrapper">
+
+<div class="progress-row">
+<div class="progress-label">
+<span>Overall Funding</span>
+<strong id="percentText">1%</strong>
+</div>
+
+<div class="progress-track">
+<div class="progress-fill" id="mainProgress"></div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+    <!-- TRANSPARENCY -->
+<section class="section">
+
+<div class="section-title">How Donations Are Used</div>
+
+<div class="roadmap">
+
+<div class="roadmap-item">
+<span class="phase">Infrastructure</span>
+<h4>Servers & Hosting</h4>
+<p>Reliable cloud hosting, backups, and security.</p>
+</div>
+
+<div class="roadmap-item">
+<span class="phase">Development</span>
+<h4>Platform Growth</h4>
+<p>New features, integrations, and platform stability.</p>
+</div>
+
+<div class="roadmap-item">
+<span class="phase">Education</span>
+<h4>Course Production</h4>
+<p>Creating high-quality tutorials and learning modules.</p>
+</div>
+
+<div class="roadmap-item">
+<span class="phase">Marketing</span>
+<h4>Promotion & Community Growth</h4>
+<p>Social media campaigns, community outreach, and developer ecosystem partnerships to grow Buildary globally.</p>
+</div>
+
+<div class="roadmap-item">
+<span class="phase">Ecosystem</span>
+<h4>Airdrops & Early Contributor Rewards</h4>
+<p>Token incentives and rewards for early learners, contributors, and community members helping build the platform.</p>
+</div>
+
+<div class="roadmap-item">
+<span class="phase">Treasury</span>
+<h4>Buildary Project Wallet</h4>
+<p>A portion of donations is held in the official Buildary treasury wallet to support long-term development and ecosystem sustainability.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- THANK YOU -->
+<section class="section">
+
+<div class="info-card">
+
+<h2>Thank You</h2>
+
+<p style="margin-top:12px">
+Thank you for supporting independent builders and educational technology.
+</p>
+
+<p style="margin-top:8px">
+Your support helps learners worldwide access real opportunities.
+</p>
+
+</div>
+
+</section>
+
+    
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 Buildary • Empowering Global Builders
+</div>
+
+<script>
+
+let raised = 200;      // change this when donations come in
+let goal = 20000;
+
+function updateProgress(){
+
+let percent = (raised / goal) * 100;
+
+if(percent > 100){
+percent = 100;
+}
+
+document.getElementById("fundText").innerText =
+"$" + raised + " raised of $" + goal + " goal";
+
+document.getElementById("mainProgress").style.width = percent + "%";
+
+}
+
+/* example test button */
+function addDonation(amount){
+
+raised += amount;
+
+updateProgress();
+
+}
+
+updateProgress();
+
+</script>    
+    
+    <script>
+
+let raised = 200;
+let goal = 20000;
+
+function updateProgress(){
+
+let percent = (raised / goal) * 100;
+
+if(percent > 100){
+percent = 100;
+}
+
+document.getElementById("percentText").innerText =
+percent.toFixed(1) + "%";
+
+document.getElementById("mainProgress").style.width =
+percent + "%";
+
+}
+
+updateProgress();
+
+</script>
+    
+    <script>
+
+function copyWallet(id, button){
+
+let wallet = document.getElementById(id).value;
+
+/* copy to clipboard */
+navigator.clipboard.writeText(wallet).then(function(){
+
+button.innerText = "Copied ✓";
+
+setTimeout(function(){
+button.innerText = "Copy Wallet";
+},2000);
+
+});
+
+/* fallback for older browsers */
+let input = document.getElementById(id);
+input.select();
+input.setSelectionRange(0,99999);
+document.execCommand("copy");
+
+}
+
+</script>
+    
+    
+    
+    
+</body>
+</html>
